@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" >
+       <link rel="stylesheet" href="/static/style.css" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js"
+        integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+        crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <div class="nav-bar"><span> &#x2620; &#xFE0F; {{ .PageTitle }} page</span>
+         <div class="nav-content">
+            <a href="/install">Install</a>
+            <a href="/upload">Upload</a>
+         </div>
+        </div>
+        <div class="importantstuff-center">
+          <form id="search" hx-get="/sticker" hx-target="#the-result-img" hx-swap="innerHTML">
+            <input type="text" id="search-input" name="storedName" placeholder="search">
+            <button type="submit">Look up a sticker</button>
+          </form>
+          <div id="the-result-img">
+            <img src="data:image/webp;base64,{{.Data}}" width="128" alt="Sticker">
+          </div>
+        </div>
+    </body>
+<button id="nuke" class="inherit" hx-get="/delete/db">Nuke the stickers.db file</button>
+
+
+</html>
+
+       

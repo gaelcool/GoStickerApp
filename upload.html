@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" >
+       <link rel="stylesheet" href="/static/style.css" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js"
+        integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+        crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <div class="nav-bar"><span> &#x2620; &#xFE0F; {{ .PageTitle }} page</span>
+         <div class="nav-content">
+            <a href="/">Home</a>
+            <a href="/install">Install</a>
+         </div>
+        </div>
+
+      <div class="importantstuff-center">
+                <form id="upload" hx-post="/upload" hx-target=".log" hx-swap="innerHTML" enctype="multipart/form-data">
+            <input type="text" id="filename" name="filename" placeholder="Stickersfilename">
+            <input type="file" id="data" name="data" accept=".webp" required>
+            <button type="submit">Uploaad</button>
+                    <div class="log"></div>
+                </form>
+
+        </div>
+<button id="nuke" class="inherit" hx-get="/delete/db">Nuke the stickers.db file</button>
+
+    </body>
+
+
+</html>
+

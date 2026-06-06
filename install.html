@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/style.css"/>
+      <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js"
+        integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+        crossorigin="anonymous"></script>
+</head>
+    <body>
+            <div class="nav-bar"><span> &#x2620; &#xFE0F; {{ .PageTitle }} page</span>
+         <div class="nav-content">
+            <a href="/">Home</a>
+            <a href="/upload">Upload</a>
+         </div>
+        </div>
+    <div class="importantstuff-center">
+         <button type="submit" hx-post="/install/db" hx-target=".log" hx-swap="innerHTML">Install me!</button>
+        <div class="log"></div>
+    </div>
+    <button id="nuke" class="inherit" hx-get="/delete/db">Nuke the stickers.db file</button>
+
+    </body>
+</html>
